@@ -1,0 +1,25 @@
+# Secret scanning on every PR and every push to main. Runs `make scan`
+# (scripts/gitleaks-scan.sh history, a copy of the factory's). The job name
+# `gitleaks` is a required status check on main.
+name: Secret Scan
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # scan the full history, not just the tip
+
+      - name: Scan git history
+        run: make scan
