@@ -3,11 +3,16 @@
 .PHONY: help test scan
 
 help:
-	@echo "make test   The fixture's one test: README.md exists and is not empty"
+	@echo "make test   README.md is not empty, then every tests/*.test.sh"
 	@echo "make scan   Scan the full git history for secrets (gitleaks, in Docker)"
 
 test:
 	@test -s README.md && echo "test: README.md present"
+	@for t in tests/*.test.sh; do \
+		[ -e "$$t" ] || continue; \
+		echo "== $$t"; \
+		sh "$$t" || exit 1; \
+	done
 
 scan:
 	scripts/gitleaks-scan.sh history
