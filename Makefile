@@ -3,11 +3,14 @@
 .PHONY: help test scan
 
 help:
-	@echo "make test   The fixture's one test: README.md exists and is not empty"
+	@echo "make test   The fixture's tests: README.md is not empty and has the fixture 2 line"
 	@echo "make scan   Scan the full git history for secrets (gitleaks, in Docker)"
 
 test:
 	@test -s README.md && echo "test: README.md present"
+	@grep -qxF -- '- fixture 2: the self-contained prompt run (factory#215)' README.md \
+		|| { echo "test: README.md is missing the fixture 2 line" >&2; exit 1; }
+	@echo "test: README.md has the fixture 2 line"
 
 scan:
 	scripts/gitleaks-scan.sh history
