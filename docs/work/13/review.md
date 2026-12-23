@@ -4,10 +4,9 @@ schema_version: 1
 work_item: ae-lexs/factory-fixture#13
 created: 2026-12-23
 attempt: 2
-verdict: fail
 safety: []
 findings:
-  - {id: F1, severity: important, kind: test-gap, status: open}
+  - {id: F1, severity: important, kind: test-gap, status: fixed}
 ---
 
 # Work item 13: a made-up review
